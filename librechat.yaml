@@ -1,0 +1,61 @@
+# LibreChat Configuration
+# For more info: https://www.librechat.ai/docs/configuration/librechat_yaml
+
+version: 1.1.0
+cache: false
+
+endpoints:
+  google:
+    location: "global"
+    models:
+      default:
+        - "gemini-3-flash-preview"
+      fetch: false
+    force: true
+    titleConvo: true
+    titleModel: "gemini-3-flash-preview"
+
+interface:
+  endpointsMenu: false
+  modelSelect: true
+  parameters: false  # Hides Temperature/Top-P
+  presets: false     # Hides the ability to save presets
+  prompts: false     # Hides the "Prompts" library
+  bookmarks: false   # Hides the "Bookmarks" feature
+  memories: false    # Hides the "Memories" (long-term memory) feature
+
+webSearch:
+  searchProvider: "serper"
+  serperApiKey: "${SERPER_API_KEY}" # Pulls from .env
+  safeSearch: 2 # 0=Off, 1=Moderate, 2=Strict (Recommended for School)
+
+modelSpecs:
+  prioritize: true
+  list:
+    - name: "gemini-3-turbo"
+      label: "Gemini 3 (Turbo Speed)"
+      description: "Standard fast response. Best for simple Q&A."
+      iconURL: "https://upload.wikimedia.org/wikipedia/commons/e/e1/Google_Chrome_icon_%28February_2022%29.svg"
+      preset:
+        endpoint: "google"
+        model: "gemini-3-flash-preview"
+        # Setting budget to 0 forces the model to skip the reasoning step
+        promptPrefix: "Current Date: {{current_date}}"
+        webSearch: true
+        thinking: false
+        temperature: 0.6 # Lower temp for consistent, factual answers
+
+    - name: "gemini-3-reasoning"
+      label: "Gemini 3 (Deep Thinker)"
+      description: "Uses Chain-of-Thought reasoning. Best for complex logic & coding."
+      iconURL: "https://upload.wikimedia.org/wikipedia/commons/8/8a/Google_Gemini_logo.svg"
+      preset:
+        endpoint: "google"
+        model: "gemini-3-flash-preview"
+        # Allocates 2k tokens for "hidden thoughts" before answering
+        promptPrefix: "Current Date: {{current_date}}"
+        webSearch: true
+        thinking_level: "medium"  
+        thinkingBudget: 2048
+        temperature: 0.7 # Higher temp often helps creative reasoning chains
+
